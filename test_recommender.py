@@ -6,6 +6,7 @@ from pathlib import Path
 from catalogue import GENRES, Movie, load_catalogue
 from evaluate import fit_counts, genre_predictions, split_catalogue
 from recommend import find_movie, rank, similarity
+from text_similarity import text_scores
 
 
 class RecommenderTests(unittest.TestCase):
@@ -24,6 +25,14 @@ class RecommenderTests(unittest.TestCase):
         result = rank(self.movies, {"Crime", "Drama"}, exclude_ids={"1", "2"})
         self.assertEqual([r["row_id"] for r in result], ["3"])
         self.assertAlmostEqual(result[0]["score"], 2/3)
+
+    def test_plot_similarity_breaks_genre_ties(self):
+        movies = [Movie("1", "A", frozenset({"Crime"}), "bank robbery"),
+                  Movie("2", "B", frozenset({"Crime"}), "space journey")]
+        result = rank(movies, {"Crime"}, query_text="space journey")
+        self.assertEqual(result[0]["row_id"], "2")
+        self.assertAlmostEqual(result[0]["plot_similarity"], 1.0)
+        self.assertEqual(text_scores("", ["bank robbery"]), [0.0])
 
     def test_ambiguous_title(self):
         with self.assertRaises(ValueError):
