@@ -13,6 +13,6 @@ The held-out experiment groups records by normalised title using a stable SHA-25
 | Training genre popularity | 22.06% | 48.77% | 0.4138 |
 | Smoothed genre co-occurrence | 38.87% | 69.34% | 0.5772 |
 
-These are metadata completion metrics. There is no independent user interaction or relevance ground truth. Plot-aware title ranking was added after the first run, and requires subsequent CI verification.
+These are metadata completion metrics. There is no independent user interaction or relevance ground truth. The [subsequent plot-aware verification run](https://github.com/LeonardLeo/Building-a-Movie-Recommendation-System-in-Python-/actions/runs/47719228817) passed all eight tests and repeated the full original-data experiment. The title-based query for The Godfather ranked The Godfather Part II first, with genre overlap 1.0 and plot cosine similarity 0.3808. This is an illustrative output, not an independent relevance assessment.
 
 The historical script uses genre association analysis and fixed combinations, including mismatched filtering in the family-animation list. The current implementation uses explicit genre labels and dynamic queries. No upstream publisher or redistribution licence has been verified; the existing source CSV was not duplicated or expanded.
