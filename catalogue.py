@@ -17,6 +17,7 @@ class Movie:
     row_id: str
     title: str
     genres: frozenset
+    overview: str = ""
 
 
 def git_blob_sha(path):
@@ -55,7 +56,7 @@ def load_catalogue(path=SOURCE, require_original=True):
             audit["empty_genres"] += not bool(labels)
             audit["missing_title"] += not bool(title)
             if title and labels:
-                movies.append(Movie(row_id, title, labels))
+                movies.append(Movie(row_id, title, labels, row["overview"].strip()))
     if not movies:
         raise ValueError("No usable movie records")
     audit["eligible_movies"] = len(movies)
