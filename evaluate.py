@@ -69,7 +69,7 @@ def main():
     seed = find_movie(movies, title="The Godfather")
     excluded = [m.row_id for m in movies if m.title.casefold() == seed.title.casefold()]
     result["example"] = {"title": seed.title, "genres": sorted(seed.genres),
-                         "recommendations": rank(movies, seed.genres, 5, excluded)}
+                         "recommendations": rank(movies, seed.genres, 5, excluded, seed.overview)}
     output = Path("results")
     output.mkdir(exist_ok=True)
     (output / "summary.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
