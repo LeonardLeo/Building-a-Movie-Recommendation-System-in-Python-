@@ -43,6 +43,8 @@ Term frequency gives weight to words that occur repeatedly within a description.
 
 Genre similarity remains the primary ranking criterion. Plot similarity only orders films with equal genre scores. If both measures are equal, titles and source IDs provide a deterministic ordering. A film without an overview can still be retrieved by genre.
 
+For a title search using The Godfather, the verified implementation returns The Godfather Part II first. Both films have the same Crime and Drama labels, and their plot similarity is 0.381. Other films may have exactly the same genre score, but the plot comparison helps distinguish them. This example demonstrates the ranking behaviour rather than proving that viewers prefer its results.
+
 This is a lexical comparison rather than a language model. It cannot reliably recognise paraphrases, subtle themes or equivalent expressions that use different words.
 
 ## A separate experiment: predicting missing genres
