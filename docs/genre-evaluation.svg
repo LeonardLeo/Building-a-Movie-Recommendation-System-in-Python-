@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340" role="img" aria-labelledby="title desc"><title id="title">Held-out genre prediction</title><desc id="desc">Popularity top one 22.06 percent and top three 48.77 percent; co-occurrence top one 38.87 percent and top three 69.34 percent. This measures metadata prediction, not user preferences.</desc><rect width="820" height="340" rx="14" fill="#f6f8fb"/><g font-family="Arial,sans-serif" fill="#193047"><text x="30" y="42" font-size="24" font-weight="bold">Can known genres predict a missing genre?</text><text x="30" y="67" font-size="13" fill="#475569">4,283 held-out genre queries · 1,487 multi-genre films</text><g font-size="13"><rect x="32" y="89" width="14" height="14" fill="#72859c"/><text x="54" y="100">Genre popularity</text><rect x="210" y="89" width="14" height="14" fill="#24796a"/><text x="232" y="100">Genre co-occurrence</text></g><text x="30" y="151" font-size="15" font-weight="bold">Top 1</text><text x="30" y="233" font-size="15" font-weight="bold">Top 3</text><g fill="#e0e6ef"><rect x="112" y="121" width="600" height="24" rx="3"/><rect x="112" y="151" width="600" height="24" rx="3"/><rect x="112" y="203" width="600" height="24" rx="3"/><rect x="112" y="233" width="600" height="24" rx="3"/></g><g fill="#72859c"><rect x="112" y="121" width="132.38" height="24" rx="3"/><rect x="112" y="203" width="292.65" height="24" rx="3"/></g><g fill="#24796a"><rect x="112" y="151" width="233.25" height="24" rx="3"/><rect x="112" y="233" width="416.06" height="24" rx="3"/></g><g font-size="13" font-weight="bold"><text x="252" y="138">22.06%</text><text x="353" y="168">38.87%</text><text x="412" y="220">48.77%</text><text x="536" y="250">69.34%</text></g><text x="112" y="277" font-size="11">0%</text><text x="688" y="277" font-size="11">100%</text><text x="30" y="312" font-size="12" fill="#475569">Source: Python run 47718979168. Measures missing genre retrieval, not viewer satisfaction.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-labelledby="title desc">
+<title id="title">Predicting a missing genre</title>
+<desc id="desc">Top-one accuracy rises from 22.06% to 38.87%; top-three accuracy rises from 48.77% to 69.34% using genre co-occurrence instead of popularity.</desc>
+<rect width="820" height="330" fill="#f8f5ec"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#222927">
+<path d="M30 23H790" stroke="#222927" stroke-width="2"/>
+<text x="30" y="47" font-size="11" font-weight="bold" letter-spacing="1.2" fill="#85401e">GENRE PREDICTION</text>
+<text x="30" y="84" font-family="Georgia, serif" font-size="31">Predicting a missing genre</text>
+<text x="30" y="106" font-size="13" fill="#595d53">4,283 test queries from 1,487 films</text>
+<circle cx="38" cy="135" r="5" fill="#f8f5ec" stroke="#595d53" stroke-width="1.6"/>
+<text x="51" y="139" font-size="12">Popularity</text>
+<circle cx="151" cy="135" r="5" fill="#85401e"/>
+<text x="164" y="139" font-size="12">Co-occurrence</text>
+<g stroke="#d2cec0" stroke-width="1"><path d="M175 160V263 M315 160V263 M455 160V263 M595 160V263 M735 160V263"/></g>
+<g font-size="14"><text x="30" y="185">Top 1 accuracy</text><text x="30" y="241">Top 3 accuracy</text></g>
+<g stroke="#8e8c81" stroke-width="1.5"><path d="M298.536 181H392.672 M448.112 237H563.304"/></g>
+<g fill="#f8f5ec" stroke="#595d53" stroke-width="1.8"><circle cx="298.536" cy="181" r="5.5"/><circle cx="448.112" cy="237" r="5.5"/></g>
+<g fill="#85401e"><circle cx="392.672" cy="181" r="6"/><circle cx="563.304" cy="237" r="6"/></g>
+<g font-size="13" text-anchor="middle"><text x="298.536" y="169">22.06%</text><text x="392.672" y="169" font-weight="bold" fill="#85401e">38.87%</text><text x="448.112" y="225">48.77%</text><text x="563.304" y="225" font-weight="bold" fill="#85401e">69.34%</text></g>
+<g font-size="11" fill="#595d53" text-anchor="middle"><text x="175" y="280">0%</text><text x="315" y="280">25%</text><text x="455" y="280">50%</text><text x="595" y="280">75%</text><text x="735" y="280">100%</text></g>
+<path d="M30 296H790" stroke="#d2cec0"/>
+<text x="30" y="315" font-size="11" fill="#595d53">Accuracy of withheld genre labels, not viewer preferences.</text>
+</g></svg>
