@@ -1,75 +1,85 @@
-# Movie Recommendation System
+# Movie Recommendation System Using Content and Genre
 
-The catalogue for this project contains film titles, genres and plot descriptions, but no viewer ratings or watch histories. I used the available fields to recommend films with similar content.
+I first worked on this project in July 2023, using association rules to find genres that frequently appeared together. The original Python script grouped films by these combinations. I've since added a recommendation engine that also compares plot descriptions, along with a browser interface for searching the catalogue.
 
-There are two ways to search: enter the name of a film or select one or more genres.
+## Film recommendations
 
-## Search by title
+There are 9,396 films to choose from. You can start with a film you've seen or select the genres you're interested in.
 
-![Recommendations for The Godfather](docs/screenshots/desktop_title.jpg)
+### Search by film
 
-A search for The Godfather puts The Godfather Part II first. Both films are listed under Crime and Drama. Several other films have the same two genres, so I use their plot descriptions to decide the order in which they appear.
+![Film recommendations based on The Godfather](docs/screenshots/desktop_title.jpg)
 
-Each result shows the shared genres and similarity scores. Selecting "Find films like this" starts another search using that film.
+The example above uses The Godfather. The Godfather Part II comes first because the two films share the same genres (Crime and Drama) and have similar plot descriptions.
 
-[Mobile title search](docs/screenshots/mobile_title.jpg)
+Other films with those genres can have very different stories. I use TF-IDF and cosine similarity to compare the descriptions and decide which film should appear first when the genre scores are equal.
 
-## Search by genre
+### Search by genre
 
-![Recommendations for Crime and Drama](docs/screenshots/desktop_genre.jpg)
+![Films classified under Crime and Drama](docs/screenshots/desktop_genre.jpg)
 
-Selecting Crime and Drama brings up films such as 21, 25th Hour and A Bronx Tale. Films with both genres and no additional labels receive the highest genre score. Partial matches are included further down the ranking. Ties in a genre-only search are ordered by title.
+For a genre search, I use Jaccard similarity. Selecting Crime and Drama gives a film with those exact two labels a score of 1. A film labelled Crime, Drama and Action scores 0.667 because it shares two of the three distinct genres.
 
-[Mobile genre search](docs/screenshots/mobile_genre.jpg)
+Films with no matching genres are left out of the results. You can also select a film from the list and search for similar ones.
 
-## Run the application
+### Mobile
 
-From the repository folder, run:
+<p align="center">
+  <img src="docs/screenshots/mobile_title.jpg" alt="Film title search on mobile" width="290" />
+  <img src="docs/screenshots/mobile_genre.jpg" alt="Genre search on mobile" width="290" />
+</p>
 
-```bash
-python discovery.py
-```
+## Genre association experiment
 
-Open http://127.0.0.1:8765 in your browser. The application uses the Python standard library and the local CSV. No API key is required.
+The original work with association rules led me to look at whether a film's genre labels could be used to predict another genre.
 
-## Recommendation method
+For the experiment, I used 7,607 films to learn which genres occur together and held back 1,789 films for testing. Of the test films, 1,487 have more than one genre. I removed one genre at a time from each of those films and tried to predict it using the remaining labels. This gave me 4,283 predictions to check.
 
-I calculate genre similarity using the Jaccard index. For example, if you select Crime and Drama, a film listed under Crime, Drama and Action shares two of the three distinct genres, giving it a score of 0.667.
+I compared two methods. The first ranks genres by how common they are in the training data. The second takes into account how often each genre appears alongside the film's remaining genres.
 
-For title searches, I also use TF-IDF and cosine similarity to compare plot descriptions. Genre similarity determines the main ranking; plot similarity is used when two films have the same genre score. Films sharing the selected title are excluded from its recommendations.
-
-## Missing genre prediction
-
-I ran a separate experiment to see whether a film's existing genre labels could help predict a missing one. I kept records with the same normalised title together when splitting the catalogue into training and test sets.
-
-The training set contains 7,607 films. Of the 1,789 test records, 1,487 have multiple genre labels. Hiding each label in turn gives 4,283 predictions to evaluate.
-
-![Comparison of genre popularity and co-occurrence](docs/genre-evaluation.svg)
+![Genre prediction accuracy](docs/genre-evaluation.svg)
 
 | Method | Top 1 accuracy | Top 3 accuracy | Mean reciprocal rank |
 | --- | ---: | ---: | ---: |
 | Genre popularity | 22.06% | 48.77% | 0.4138 |
 | Genre co-occurrence | 38.87% | 69.34% | 0.5772 |
 
-Using the relationships between genres improved top-three accuracy by 20.57 percentage points. This measures how well the method recovers missing genre labels, not how likely a viewer is to enjoy a recommended film.
+The second method placed the missing genre among its first three predictions 69.34% of the time. That's an improvement of 20.57 percentage points over ranking genres by popularity alone.
 
-## Data
+This experiment tests genre prediction. I would need viewer feedback or viewing histories to evaluate the quality of the actual film recommendations.
 
-The [catalogue](movies_genre.csv) contains 9,400 records and 18 genre categories. Four records have no genre labels and are excluded, leaving 9,396 films. Two source records have no plot description. The eligible records include 293 repeated title occurrences, so each film is identified by its source row ID.
+## Dataset
 
-The loader checks the file fingerprint and validates the genre columns against the supplied genre lists. No disagreements were found.
+I used the [movies_genre.csv](movies_genre.csv) file, which contains 9,400 titles and their plot descriptions, along with 18 genre columns. I excluded four records without genre labels. Two records in the original file have no plot description.
 
-The source does not include release years, user ratings or streaming availability. Plot similarity is based on shared vocabulary. The original data provider and redistribution terms are unconfirmed.
+Some films share a title, so the application uses the row ID to distinguish them. Records with the same normalised title are kept together when splitting the data for the genre experiment.
 
-## Command-line examples and tests
+The catalogue does not contain release years, viewer ratings or streaming availability. Its original publisher and redistribution terms have not been confirmed.
+
+## Running the application
+
+From the project directory:
+
+```bash
+python discovery.py
+```
+
+Visit http://127.0.0.1:8765. The application runs locally with the Python standard library and does not require an API key.
+
+You can also use the recommender from the terminal:
 
 ```bash
 python recommend.py --title "The Godfather" --limit 5
 python recommend.py --genres Crime Drama --limit 5
+```
+
+Use `--id` if more than one film has the same title.
+
+To repeat the genre experiment and run the tests:
+
+```bash
 python evaluate.py
 python -m unittest -v test_recommender test_discovery
 ```
 
-Use `--id` when more than one record matches a title. The evaluation writes its results to `results/summary.json`.
-
-All 12 tests and both desktop and mobile browser checks passed in [this workflow](https://github.com/LeonardLeo/Movie-Recommendation-System-Using-Content-and-Genre/actions/runs/47907532576). The screenshots above come from that run.
+The evaluation saves its results in `results/summary.json`. All 12 tests and the desktop and mobile browser checks passed in the [automated test run](https://github.com/LeonardLeo/Movie-Recommendation-System-Using-Content-and-Genre/actions/runs/47907532576).
