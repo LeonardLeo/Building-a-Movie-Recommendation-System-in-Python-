@@ -1,6 +1,6 @@
 # Movie Recommendation System Using Content and Genre
 
-I first worked on this project in July 2023, using association rules to find genres that frequently appeared together. The original Python script grouped films by these combinations. I've since added a recommendation engine that also compares plot descriptions, along with a browser interface for searching the catalogue.
+I wanted to find films with similar genres and storylines using the information in a film catalogue. I used association rules to examine which genres frequently appear together, and built a recommendation engine that compares genres and plot descriptions. The catalogue can be searched through a browser interface.
 
 ## Film recommendations
 
@@ -31,7 +31,7 @@ Films with no matching genres are left out of the results. You can also select a
 
 ## Genre association experiment
 
-The original work with association rules led me to look at whether a film's genre labels could be used to predict another genre.
+I also wanted to know whether the genres already assigned to a film could help predict a missing genre.
 
 For the experiment, I used 7,607 films to learn which genres occur together and held back 1,789 films for testing. Of the test films, 1,487 have more than one genre. I removed one genre at a time from each of those films and tried to predict it using the remaining labels. This gave me 4,283 predictions to check.
 
